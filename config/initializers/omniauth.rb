@@ -9,6 +9,10 @@ Rails.application.config.middleware.use OmniAuth::Builder do
     issuer: ENV["OKTA_ISSUER"],
     redirect_uri: ENV["OKTA_REDIRECT_URI"],
     auth_server_id: ENV["OKTA_AUTH_SERVER_ID"],
-    scope: "openid profile email"
+    scope: "openid profile email",
+    pkce: true
   }
 end
+
+# Every host users can start sign-in on must be listed, or sign-in fails with invalid_host.
+OmniAuth.config.allowed_hosts = %w[familylife-gift-cards.cru.org familylife-gift-cards-stage.cru.org].freeze unless Rails.env.local?
