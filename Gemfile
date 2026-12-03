@@ -103,6 +103,8 @@ gem "datadog"
 gem "ougai", "~> 1.7"
 gem "amazing_print"
 gem "strip_attributes"
+# Top-level, not dev-only: the pre-deploy migrate task needs its checks and timeouts.
+gem "strong_migrations"
 gem "rails-html-sanitizer", "~> 1.6"
 gem "lograge"
 # Asset pipeline: staying on sprockets (propshaft declined above — ActiveAdmin 3.x requires sprockets)
