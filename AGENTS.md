@@ -160,13 +160,15 @@ stage stays out of a production promote: merge it behind a flag that is on in st
   and adding `-e production` turns it on in production. A flip is live within about a minute, with no deploy.
 - Flipper is read-only here: `Flipper.enable` raises outside tests. Do not add a Flipper table, UI or
   initializer. An app-level `Flipper.configure` replaces the gem's adapter, and flags stop reading the service.
-- A new web or job process reads every flag as off until its first fetch lands, a moment after boot.
-  So the off branch must always be safe to run, even after the feature has launched.
+- The first flag read in each process (web, job, console or runner) starts the gem's first fetch
+  and reads off. Reads switch to the real values once that fetch lands, a moment later. So the off
+  branch must always be safe to run, even after the feature has launched.
 - Names are lowercase letters, digits and underscores. A removed name (`cru app flags rm`) can never be
   reused. Flags are public, so a name or description never holds anything secret.
 - In specs, Flipper's test help gives each example an empty in-memory adapter. Turn a flag on with
   `Flipper.enable(:name)` and cover both branches.
-- Once a feature has launched, delete the flag check, then `cru app flags rm` it.
+- Once a feature has launched, delete the flag check. After that build is running in production,
+  `cru app flags rm` the flag; removing it sooner turns the feature off in production.
   `cru app flags stale -n familylife-gift-cards` lists flags that have not changed in 90 days.
 
 Details: cru-deploy `docs/pipeline-v2.md`, "Feature flags".
