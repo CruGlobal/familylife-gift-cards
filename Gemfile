@@ -99,6 +99,7 @@ gem "aasm"
 gem "activerecord-import"
 gem "dogstatsd-ruby"
 gem "datadog"
+gem "cru-flags", "~> 0.3"
 
 gem "ougai", "~> 1.7"
 gem "amazing_print"
