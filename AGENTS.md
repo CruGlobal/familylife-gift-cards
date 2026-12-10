@@ -73,8 +73,10 @@ in `cru-deploy`.
   listed in the app's Terraform can run them. Each promote tags the image
   `release-*`; those tags are permanent.
 - **The image is the same bytes on stage and production.** The only
-  build-baked identity is `DD_VERSION` (the `VERSION` build arg). Everything
-  environment-specific arrives at runtime from the task definition and SSM.
+  build-baked identities are `DD_VERSION` (the `VERSION` build arg) and
+  `DD_GIT_COMMIT_SHA` (the `GIT_SHA` build arg, the commit the candidate was
+  built from). Everything environment-specific arrives at runtime from the
+  task definition and SSM.
   The `ARG`s in the Dockerfile's build section (`SITE_HOST`, `SITE_URL`, the
   Redis settings, `SECRET_KEY_BASE`) are dummy values that only let
   `assets:precompile` boot Rails; the pipeline passes none of them, and they
