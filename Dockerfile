@@ -82,3 +82,8 @@ CMD ["./bin/thrust", "bundle", "exec", "puma", "-C", "config/puma.rb"]
 # Keep these last: VERSION changes on every build, so any layer after them rebuilds every time.
 ARG VERSION="dev"
 ENV DD_VERSION=${VERSION}
+
+# Becomes Datadog's git.commit.sha container tag, which the security digest's promotion check reads.
+ARG GIT_SHA=""
+ENV DD_GIT_COMMIT_SHA=${GIT_SHA} \
+    DD_GIT_REPOSITORY_URL=https://github.com/CruGlobal/familylife-gift-cards
